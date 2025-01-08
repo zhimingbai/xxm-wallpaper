@@ -1,0 +1,69 @@
+# 忽略操作系统生成的文件
+.DS_Store
+Thumbs.db
+
+# 忽略IDE和编辑器生成的文件
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 忽略日志和数据库文件
+*.log
+*.sqlite
+*.sqlite3
+
+# 忽略依赖目录
+node_modules/
+bower_components/
+vendor/
+
+# 忽略编译生成的文件
+*.class
+*.exe
+*.dll
+*.so
+*.o
+*.a
+*.pyc
+__pycache__/
+dist/
+build/
+*.egg-info/
+
+# 忽略环境文件
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# 忽略缓存文件
+.cache/
+*.cache
+
+# 忽略临时文件
+*.tmp
+*.temp
+
+# 忽略系统文件
+*.swp
+*.swo
+*.swn
+
+# 忽略测试生成的文件
+coverage/
+*.lcov
+
+# 忽略打包文件
+*.zip
+*.tar.gz
+*.rar
+
+# 忽略其他文件
+*.bak
+*.orig
+*.rej
