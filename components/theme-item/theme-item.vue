@@ -1,8 +1,10 @@
-<script setup></script>
+<script setup>
+const isMore = defineModel("isMore", { required: true, default: false });
+</script>
 
 <template>
   <view class="theme-item">
-    <navigator url="" class="box">
+    <navigator url="" class="box" v-if="!isMore" >
       <image
         src="/common/images/classify1.jpg"
         mode="aspectFill"
@@ -10,6 +12,19 @@
       ></image>
       <view class="mask">明星</view>
       <view class="tab">3天前更新</view>
+    </navigator>
+
+    <!-- 其他另一个样式 -->
+    <navigator url="" class="box more" id="more"  v-else>
+      <image
+        src="/common/images/more.jpg"
+        mode="aspectFill"
+        class="pic"
+      ></image>
+      <view class="mask">
+        <uni-icons type="more-filled" size="34" color="#fff"></uni-icons>
+        <view class="text">更多</view>
+      </view>
     </navigator>
   </view>
 </template>
@@ -58,6 +73,18 @@
       -moz-border-radius-bottomright: 10rpx;
       transform: scale(0.8);
       transform-origin: left top;
+    }
+  }
+
+  #more {
+    .mask {
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    .text {
+      font-size: 28rpx;
     }
   }
 }

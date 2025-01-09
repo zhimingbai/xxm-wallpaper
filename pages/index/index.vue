@@ -77,7 +77,8 @@
 
       <!--  专题内容 -->
       <view class="content">
-        <theme-item v-for="item in 8"></theme-item>
+        <theme-item v-for="item in 8" :is-more="false"></theme-item>
+        <theme-item :is-more="true" ></theme-item>
       </view>
     </view>
   </view>
@@ -204,7 +205,7 @@
 
   // 主题
   .theme {
-    padding-top: 50rpx;
+    padding: 50rpx 0;
 
     .more {
       font-size: 32rpx;
