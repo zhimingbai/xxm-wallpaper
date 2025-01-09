@@ -4,7 +4,7 @@ const isMore = defineModel("isMore", { required: true, default: false });
 
 <template>
   <view class="theme-item">
-    <navigator url="" class="box" v-if="!isMore" >
+    <navigator url="/pages/classList/classList" class="box" v-if="!isMore" >
       <image
         src="/common/images/classify1.jpg"
         mode="aspectFill"
@@ -15,7 +15,7 @@ const isMore = defineModel("isMore", { required: true, default: false });
     </navigator>
 
     <!-- 其他另一个样式 -->
-    <navigator url="" class="box more" id="more"  v-else>
+    <navigator url="/pages/classify/classify" open-type="reLaunch" class="box more" id="more"  v-else>
       <image
         src="/common/images/more.jpg"
         mode="aspectFill"

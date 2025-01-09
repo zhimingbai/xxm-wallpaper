@@ -1,7 +1,7 @@
 <script setup></script>
 
 <template>
-  <view class="homeLayout">
+  <view class="homeLayout pageBg">
     <!--    轮播图-->
     <view class="banner">
       <swiper

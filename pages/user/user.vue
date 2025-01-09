@@ -11,7 +11,7 @@ const selectList2 = [
 </script>
 
 <template>
-  <view class="userLayout">
+  <view class="userLayout pageBg">
     <!--个人信息-->
     <view class="userInfo">
       <view class="avatar">
@@ -25,12 +25,8 @@ const selectList2 = [
       <view class="list">
         <view class="row" v-for="item in selectList1" :key="item.id">
           <view class="left">
-            <uni-icons
-              :type="item.icon"
-              size="20"
-              color="#2CB28B"
-            ></uni-icons>
-            <view class="text">{{item.name}}</view>
+            <uni-icons :type="item.icon" size="20" color="#2CB28B"></uni-icons>
+            <view class="text">{{ item.name }}</view>
           </view>
           <view class="right">
             <view class="text">33</view>
@@ -44,12 +40,8 @@ const selectList2 = [
       <view class="list">
         <view class="row" v-for="item in selectList2" :key="item.id">
           <view class="left">
-            <uni-icons
-              :type="item.icon"
-              size="20"
-              color="#2CB28B"
-            ></uni-icons>
-            <view class="text">{{item.name}}</view>
+            <uni-icons :type="item.icon" size="20" color="#2CB28B"></uni-icons>
+            <view class="text">{{ item.name }}</view>
           </view>
           <view class="right">
             <view class="text">33</view>
@@ -111,6 +103,7 @@ const selectList2 = [
         padding: 0 30rpx;
         height: 100rpx;
         border-bottom: 1px solid #eee;
+        background-color: #fff;
 
         &:last-child {
           border-bottom: 0;
