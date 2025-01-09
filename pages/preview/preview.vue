@@ -1,8 +1,19 @@
 <script setup>
 const maskState = ref(true);
+const infoPopup = ref(null);
+
+// 点击图片显示遮罩层
 const maskChange = () => {
-  maskState.value =!maskState.value;
+  maskState.value = !maskState.value;
 };
+// 点击信息按钮弹出信息弹窗
+const clickInfo = () => {
+  infoPopup.value.open();
+};
+// 关闭信息弹窗
+const clickInfoClose=()=>{
+  infoPopup.value.close();
+}
 </script>
 
 <template>
@@ -18,17 +29,17 @@ const maskChange = () => {
     </swiper>
 
     <!-- 遮罩层 -->
-    <view class="mask" v-if="maskState"  >
+    <view class="mask" v-if="maskState">
       <view class="goBack"></view>
       <view class="count">3 / 11</view>
       <view class="time">
-        <uni-dateformat :date="new Date()"  format="hh:mm"></uni-dateformat>
+        <uni-dateformat :date="new Date()" format="hh:mm"></uni-dateformat>
       </view>
       <view class="date">
-        <uni-dateformat :date="new Date()"  format="MM月/dd日"></uni-dateformat>
+        <uni-dateformat :date="new Date()" format="MM月/dd日"></uni-dateformat>
       </view>
       <view class="footer">
-        <view class="box">
+        <view class="box" @click="clickInfo">
           <uni-icons type="info" size="23"></uni-icons>
           <view class="text">信息</view>
         </view>
@@ -42,6 +53,65 @@ const maskChange = () => {
         </view>
       </view>
     </view>
+
+    <uni-popup ref="infoPopup" type="bottom">
+      <view class="infoPopup">
+        <!-- 弹窗标题-->
+        <view class="popHeader">
+          <view></view>
+          <view class="title">壁纸信息</view>
+          <view class="close" @click="clickInfoClose">
+            <uni-icons type="close" size="23" color="#999"></uni-icons>
+          </view>
+        </view>
+        <!-- 弹窗内容-->
+        <scroll-view scroll-y="true">
+          <view class="content">
+            <view class="row">
+              <view class="label">壁纸ID：</view>
+              <text selectable="true" class="value">123123123412312</text>
+            </view>
+            <view class="row">
+              <view class="label">分类：</view>
+              <text selectable="true" class="value class">明星美女</text>
+            </view>
+            <view class="row">
+              <view class="label">评分:</view>
+              <text selectable="true" class="value">
+                <view class="roteBox">
+                  <uni-rate
+                    readonly="true"
+                    touchable="true"
+                    value="5"
+                    size="16"
+                  ></uni-rate>
+                  <view class="score">5分</view>
+                </view>
+              </text>
+            </view>
+            <view class="row">
+              <view class="label">摘要:</view>
+              <text selectable="true" class="value"
+                >lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              </text>
+            </view>
+            <view class="row">
+              <view class="label">标签：</view>
+              <text selectable="true" class="value">
+                <view class="tabs">
+                  <view class="tab" v-for="item in 3">标签名</view>
+                </view>
+              </text>
+            </view>
+            <view class="copyright">
+              声明：本图片来用户投稿，非商业使用，用于免
+              费学习交流，如侵犯了您的权益，您可以拷贝壁纸ID举报至平台，邮箱12345678@qq.com，管理将删除侵权壁
+              纸，维护您的权益。
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </uni-popup>
   </view>
 </template>
 
@@ -51,6 +121,7 @@ const maskChange = () => {
   height: 100vh;
   position: relative;
 
+  // 图片轮播样式
   swiper {
     width: 100%;
     height: 100%;
@@ -61,6 +132,7 @@ const maskChange = () => {
     }
   }
 
+  // 遮罩层样式
   .mask {
     & > view {
       position: absolute;
@@ -120,6 +192,95 @@ const maskChange = () => {
         .text {
           font-size: 26rpx;
           color: $text-font-color-2;
+        }
+      }
+    }
+  }
+
+  // 弹窗样式
+  .infoPopup {
+    background-color: #fff;
+    padding: 30rpx;
+    border-radius: 30rpx 30rpx 0 0;
+    overflow: hidden;
+
+    .popHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .title {
+        color: $text-font-color-2;
+        font-size: 26rpx;
+      }
+
+      .close {
+        padding: 8rpx;
+      }
+    }
+
+    scroll-view {
+      max-height: 40vh;
+
+      .content {
+        .row {
+          display: flex;
+          align-items: center;
+          padding: 16rpx 0;
+          font-size: 32rpx;
+          line-height: 1.7em;
+
+          .label {
+            color: $text-font-color-3;
+            width: 140rpx;
+            //text-align: right;
+            font-size: 30rpx;
+          }
+
+          .value {
+            flex: 1;
+            width: 0;
+
+            .roteBox {
+              display: flex;
+              align-items: center;
+
+              .score {
+                padding-left: 20rpx;
+                font-size: 26rpx;
+                color: $text-font-color-2;
+              }
+            }
+
+            .tabs {
+              display: flex;
+              flex-wrap: wrap;
+
+              .tab {
+                border: 1px solid $brand-theme-color;
+                color: $brand-theme-color;
+                font-size: 22rpx;
+                padding: 10rpx 30rpx;
+                border-radius: 40rpx;
+                line-height: 1em;
+                margin: 0 10rpx 10rpx 0;
+              }
+            }
+          }
+
+          .class {
+            color: $brand-theme-color;
+          }
+        }
+
+        .copyright {
+          font-size: 28rpx;
+          padding: 20rpx;
+          background-color: #f6f6f6;
+          color: #666;
+          border-radius: 10rpx;
+          margin: 20rpx 0;
+          line-height: 1.6em;
         }
       }
     }
