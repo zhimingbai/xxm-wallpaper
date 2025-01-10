@@ -2,6 +2,10 @@
 
 <template>
   <view class="homeLayout pageBg">
+
+    <!-- 公共头部 -->
+    <custom-nav-bar></custom-nav-bar>
+
     <!--    轮播图-->
     <view class="banner">
       <swiper
