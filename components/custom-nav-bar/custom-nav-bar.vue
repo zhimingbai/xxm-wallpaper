@@ -1,7 +1,11 @@
 <script setup>
 import { getStatusBarHeight, getTitleBarHeight } from "@/utils/system";
 
-
+const titleName = defineModel("titleName", {
+  required: true,
+  type: String,
+  default: "标题",
+});
 </script>
 
 <template>
@@ -13,7 +17,7 @@ import { getStatusBarHeight, getTitleBarHeight } from "@/utils/system";
       ></view>
       <view class="titleBar">
         <view class="title" :style="{ height: getTitleBarHeight() + 'px' }"
-          >标题
+          >{{ titleName }}
         </view>
         <view class="search">
           <uni-icons
@@ -43,7 +47,7 @@ import { getStatusBarHeight, getTitleBarHeight } from "@/utils/system";
       linear-gradient(to right, #beecd8, #f4e2d8);
 
     .statusBar {
-      border: 1rpx solid red;
+      //border: 1rpx solid red;
     }
 
     .titleBar {
@@ -56,7 +60,7 @@ import { getStatusBarHeight, getTitleBarHeight } from "@/utils/system";
       .title {
         font-size: 50rpx;
         font-weight: 700;
-        line-height: 110rpx;
+        line-height: 100rpx;
         color: $text-font-color-1;
       }
 

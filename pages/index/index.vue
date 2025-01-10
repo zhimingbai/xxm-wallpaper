@@ -1,10 +1,16 @@
-<script setup></script>
+<script setup>
+const titleName = "壁纸";
+const goPreview = () => {
+  uni.navigateTo({
+    url: "/pages/preview/preview",
+  });
+};
+</script>
 
 <template>
   <view class="homeLayout pageBg">
-
     <!-- 公共头部 -->
-    <custom-nav-bar></custom-nav-bar>
+    <custom-nav-bar v-model:title-name="titleName"></custom-nav-bar>
 
     <!--    轮播图-->
     <view class="banner">
@@ -59,7 +65,7 @@
       <!--  滑动-->
       <view class="content">
         <scroll-view scroll-x="true">
-          <view class="box" v-for="item in 8">
+          <view class="box" v-for="item in 8" @click="goPreview()">
             <image
               src="/common/images/preview_small.webp"
               mode="aspectFill"
@@ -82,7 +88,7 @@
       <!--  专题内容 -->
       <view class="content">
         <theme-item v-for="item in 8" :is-more="false"></theme-item>
-        <theme-item :is-more="true" ></theme-item>
+        <theme-item :is-more="true"></theme-item>
       </view>
     </view>
   </view>

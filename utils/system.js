@@ -1,6 +1,6 @@
 // 系统信息
 const SYSTEM_INFO = uni.getSystemInfoSync();
-const getStatusBarHeight = () => SYSTEM_INFO.statusBarHeight || 0;
+const getStatusBarHeight = () => SYSTEM_INFO.statusBarHeight || 20;
 
 const getTitleBarHeight = () => {
   // 微信小程序中，标题栏高度取决于是否存在菜单按钮

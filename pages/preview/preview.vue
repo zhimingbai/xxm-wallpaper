@@ -1,4 +1,6 @@
 <script setup>
+import { getStatusBarHeight } from "@/utils/system";
+
 // 全局变量
 const maskState = ref(true);
 // 信息弹窗
@@ -29,9 +31,14 @@ const clickScoreClose = () => {
   scorePopup.value.close();
 };
 // 提交评分
-const submitScore=()=>{
+const submitScore = () => {
   // TODO: 提交评分, 发送请求
-  console.log('评分');
+  console.log("评分");
+};
+
+// 返回上一页
+const goBack=()=>{
+  uni.navigateBack();
 }
 </script>
 
@@ -49,7 +56,9 @@ const submitScore=()=>{
 
     <!-- 遮罩层 -->
     <view class="mask" v-if="maskState">
-      <view class="goBack"></view>
+      <view class="goBack" :style="{ top: getStatusBarHeight() + 'px' }">
+        <uni-icons type="back" color="#fff" size="30" @click="goBack" ></uni-icons>
+      </view>
       <view class="count">3 / 11</view>
       <view class="time">
         <uni-dateformat :date="new Date()" format="hh:mm"></uni-dateformat>
@@ -157,7 +166,15 @@ const submitScore=()=>{
         </view>
         <!-- 弹窗底部-->
         <view class="footer">
-          <button  @click="submitScore"  :disabled="!userScore" type="default" size="mini" class="set-uni-icons" >确认评分</button>
+          <button
+            @click="submitScore"
+            :disabled="!userScore"
+            type="default"
+            size="mini"
+            class="set-uni-icons"
+          >
+            确认评分
+          </button>
         </view>
       </view>
     </uni-popup>
@@ -193,6 +210,20 @@ const submitScore=()=>{
     }
 
     .goBack {
+      width: 50rpx;
+      height: 50rpx;
+      padding: 20rpx;
+      background-color: rgba(0, 0, 0, 0.5);
+      left: 30rpx;
+      margin-left: 0;
+      border-radius: 10rpx;
+      top: 50rpx;
+      backdrop-filter: blur(10rpx);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
     }
 
     .count {
@@ -371,13 +402,15 @@ const submitScore=()=>{
         text-align: right;
       }
     }
-    .footer{
+
+    .footer {
       padding: 10rpx 0;
       display: flex;
       justify-content: center;
       align-items: center;
-      .set-uni-icons{
-        border: 1px solid #6C6C6C;
+
+      .set-uni-icons {
+        border: 1px solid #6c6c6c;
         border-radius: 10rpx;
         padding: 10rpx 20rpx;
       }
