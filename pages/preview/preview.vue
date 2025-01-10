@@ -1,6 +1,12 @@
 <script setup>
+// 全局变量
 const maskState = ref(true);
+// 信息弹窗
 const infoPopup = ref(null);
+// 评分弹窗
+const scorePopup = ref(null);
+// 评分
+const userScore = ref(0);
 
 // 点击图片显示遮罩层
 const maskChange = () => {
@@ -11,8 +17,21 @@ const clickInfo = () => {
   infoPopup.value.open();
 };
 // 关闭信息弹窗
-const clickInfoClose=()=>{
+const clickInfoClose = () => {
   infoPopup.value.close();
+};
+// 打开评分弹窗
+const clickScore = () => {
+  scorePopup.value.open();
+};
+// 关闭评分弹窗
+const clickScoreClose = () => {
+  scorePopup.value.close();
+};
+// 提交评分
+const submitScore=()=>{
+  // TODO: 提交评分, 发送请求
+  console.log('评分');
 }
 </script>
 
@@ -43,7 +62,8 @@ const clickInfoClose=()=>{
           <uni-icons type="info" size="23"></uni-icons>
           <view class="text">信息</view>
         </view>
-        <view class="box">
+        <!-- TODO: 评分功能 -->
+        <view class="box" @click="clickScore">
           <uni-icons type="star" size="23"></uni-icons>
           <view class="text">5分</view>
         </view>
@@ -54,6 +74,7 @@ const clickInfoClose=()=>{
       </view>
     </view>
 
+    <!-- 图片信息弹窗 -->
     <uni-popup ref="infoPopup" type="bottom">
       <view class="infoPopup">
         <!-- 弹窗标题-->
@@ -67,14 +88,17 @@ const clickInfoClose=()=>{
         <!-- 弹窗内容-->
         <scroll-view scroll-y="true">
           <view class="content">
+            <!-- 图片信息 -->
             <view class="row">
               <view class="label">壁纸ID：</view>
               <text selectable="true" class="value">123123123412312</text>
             </view>
+            <!--图片分类-->
             <view class="row">
               <view class="label">分类：</view>
               <text selectable="true" class="value class">明星美女</text>
             </view>
+            <!--图片评分-->
             <view class="row">
               <view class="label">评分:</view>
               <text selectable="true" class="value">
@@ -89,12 +113,14 @@ const clickInfoClose=()=>{
                 </view>
               </text>
             </view>
+            <!--图片摘要-->
             <view class="row">
               <view class="label">摘要:</view>
               <text selectable="true" class="value"
                 >lorem ipsum dolor sit amet, consectetur adipiscing elit.
               </text>
             </view>
+            <!--图片标签-->
             <view class="row">
               <view class="label">标签：</view>
               <text selectable="true" class="value">
@@ -110,6 +136,29 @@ const clickInfoClose=()=>{
             </view>
           </view>
         </scroll-view>
+      </view>
+    </uni-popup>
+
+    <!-- 评分弹窗 -->
+    <uni-popup ref="scorePopup" type="center">
+      <view class="scorePopup">
+        <!-- 弹窗标题-->
+        <view class="popHeader">
+          <view></view>
+          <view class="title">壁纸信息</view>
+          <view class="close" @click="clickScoreClose">
+            <uni-icons type="close" size="23" color="#999"></uni-icons>
+          </view>
+        </view>
+        <!-- 弹窗内容-->
+        <view class="content">
+          <uni-rate v-model="userScore" allow-half="true"></uni-rate>
+          <text class="text">{{ userScore }}分</text>
+        </view>
+        <!-- 弹窗底部-->
+        <view class="footer">
+          <button  @click="submitScore"  :disabled="!userScore" type="default" size="mini" class="set-uni-icons" >确认评分</button>
+        </view>
       </view>
     </uni-popup>
   </view>
@@ -282,6 +331,55 @@ const clickInfoClose=()=>{
           margin: 20rpx 0;
           line-height: 1.6em;
         }
+      }
+    }
+  }
+
+  // 评分弹窗样式
+  .scorePopup {
+    background-color: #fff;
+    padding: 30rpx;
+    width: 70vw;
+    border-radius: 30rpx;
+
+    .popHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .title {
+        color: $text-font-color-2;
+        font-size: 26rpx;
+      }
+
+      .close {
+        padding: 8rpx;
+      }
+    }
+
+    .content {
+      padding: 30rpx 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .text {
+        color: #ffca3e;
+        padding-left: 10rpx;
+        width: 80rpx;
+        line-height: 1em;
+        text-align: right;
+      }
+    }
+    .footer{
+      padding: 10rpx 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      .set-uni-icons{
+        border: 1px solid #6C6C6C;
+        border-radius: 10rpx;
+        padding: 10rpx 20rpx;
       }
     }
   }
