@@ -1,16 +1,7 @@
 <script setup>
-// 系统信息
-const SYSTEM_INFO = uni.getSystemInfoSync();
-const statusBarHeight = ref(SYSTEM_INFO.statusBarHeight);
+import { getStatusBarHeight, getTitleBarHeight } from "@/utils/system";
 
-// 获取胶囊按钮的状态
-const MENU_BUTTON = uni.getMenuButtonBoundingClientRect();
-const { top, height } = MENU_BUTTON;
-const titleBarHeight = ref(height + (top - statusBarHeight.value) * 2);
-// 计算标题栏高度
-const navbarHeight = () => {
-  return titleBarHeight.value + statusBarHeight.value;
-};
+
 </script>
 
 <template>
@@ -18,10 +9,10 @@ const navbarHeight = () => {
     <view class="navbar">
       <view
         class="statusBar"
-        :style="{ height: statusBarHeight + 'px' }"
+        :style="{ height: getStatusBarHeight() + 'px' }"
       ></view>
       <view class="titleBar">
-        <view class="title" :style="{ height: titleBarHeight + 'px' }"
+        <view class="title" :style="{ height: getTitleBarHeight() + 'px' }"
           >标题
         </view>
         <view class="search">
@@ -36,7 +27,7 @@ const navbarHeight = () => {
       </view>
     </view>
     <!-- 填充内容 -->
-    <view class="fill" :style="{ height: navbarHeight() + 'px' }"></view>
+    <view class="fill" :style="{ height: getTitleBarHeight() + 'px' }"></view>
   </view>
 </template>
 
@@ -58,13 +49,14 @@ const navbarHeight = () => {
     .titleBar {
       display: flex;
       align-items: center;
+
       padding: 0 30rpx;
-      //border: 1px solid green;
       height: 100rpx;
 
       .title {
-        font-size: 22px;
+        font-size: 50rpx;
         font-weight: 700;
+        line-height: 110rpx;
         color: $text-font-color-1;
       }
 
